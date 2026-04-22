@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-brand-bg: #1A0F11;
+  --color-brand-accent: #D4A5B1;
+  --color-brand-muted: #A39396;
+  --color-brand-panel: rgba(255, 240, 245, 0.03);
+  --color-brand-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-white bg-brand-bg;
+  }
+}
+
+.glass-card {
+  @apply bg-brand-panel backdrop-blur-md border border-brand-border shadow-2xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D4A5B1] to-[#F1D1D9];
+}
+
+.gradient-sphere {
+  @apply absolute rounded-full select-none pointer-events-none;
+  background: radial-gradient(circle, rgba(212, 165, 177, 0.15) 0%, transparent 70%);
+  width: 800px;
+  height: 800px;
+  z-index: -1;
+  filter: blur(40px);
+  animation: float 20s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 40px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.blur-wave {
+  @apply absolute top-0 left-0 w-full h-[120vh] opacity-20 pointer-events-none select-none;
+  background: linear-gradient(180deg, transparent 0%, rgba(212, 165, 177, 0.05) 50%, transparent 100%);
+  z-index: -1;
+  filter: blur(80px);
+  animation: wave 15s infinite linear;
+}
+
+@keyframes wave {
+  0% { transform: translateY(-20%) skewY(0deg); }
+  50% { transform: translateY(0%) skewY(5deg); }
+  100% { transform: translateY(-20%) skewY(0deg); }
+}
